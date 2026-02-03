@@ -12,6 +12,17 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<DataBaseContext>(
     options=>options.UseSqlServer(builder.Configuration.GetConnectionString("dbConnection"))
     );
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("OpenCors",
+        policy =>
+        {
+            policy
+                .AllowAnyOrigin()
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        });
+});
 
 var app = builder.Build();
 
@@ -20,6 +31,7 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+app.UseCors("OpenCors");
 
 app.UseHttpsRedirection();
 
